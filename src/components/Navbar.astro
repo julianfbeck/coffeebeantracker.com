@@ -2,27 +2,29 @@
 export interface Props {
   brand?: string;
 }
-const { brand = 'Coffee Tracker' } = Astro.props as Props;
+const { brand = 'BeanVault' } = Astro.props as Props;
 ---
 
-<nav class="fixed top-0 left-0 right-0 z-50 bg-black/95 backdrop-blur-sm border-b border-gray-800" role="navigation" aria-label="Main navigation">
+<nav class="fixed top-0 left-0 right-0 z-50 bg-[var(--bg-app)]/95 backdrop-blur-sm border-b border-[var(--border)]" role="navigation" aria-label="Main navigation">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex justify-between items-center h-16">
       <a href="/" class="flex items-center space-x-3">
-        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 to-orange-500"></div>
+        <img src="/apple-touch-icon.png" alt="{brand} icon" class="w-8 h-8 rounded-lg" />
         <span class="text-xl font-bold text-white">{brand}</span>
       </a>
 
       <div class="hidden md:block">
         <div class="ml-10 flex items-baseline space-x-8">
-          <a href="#features" class="text-gray-300 hover:text-white px-3 py-2 text-sm font-medium transition-colors">Features</a>
-          <a href="#about" class="text-gray-300 hover:text-white px-3 py-2 text-sm font-medium transition-colors">About</a>
-          <a href="#contact" class="text-gray-300 hover:text-white px-3 py-2 text-sm font-medium transition-colors">Contact</a>
+          <a href="/features" class="text-gray-300 hover:text-white px-3 py-2 text-sm font-medium transition-colors">Features</a>
+          <a href="/about" class="text-gray-300 hover:text-white px-3 py-2 text-sm font-medium transition-colors">About</a>
+          <a href="/contact" class="text-gray-300 hover:text-white px-3 py-2 text-sm font-medium transition-colors">Contact</a>
         </div>
       </div>
 
       <div class="flex items-center space-x-4">
-        <a href="#download" class="bg-amber-500 text-black px-4 py-2 rounded-lg text-sm font-semibold hover:bg-amber-400 transition-all duration-200 transform hover:scale-105">Get Started</a>
+        <a href="https://apps.apple.com/app/apple-store/id6476065390?pt=120183609&ct=website&mt=8&platform=iphone" target="_blank" rel="noopener" aria-label="Download BeanVault on the App Store" class="group relative transform hover:scale-105 transition">
+          <img src="/app-store-badge.webp" alt="App Store" class="h-6 sm:h-7 w-auto" />
+        </a>
         <button id="mobile-menu-button" class="md:hidden p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-white">
           <span class="sr-only">Open main menu</span>
           <svg id="menu-open-icon" class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
@@ -32,11 +34,14 @@ const { brand = 'Coffee Tracker' } = Astro.props as Props;
     </div>
   </div>
 
-  <div id="mobile-menu" class="md:hidden hidden bg-black/95 backdrop-blur-sm border-t border-gray-800">
+  <div id="mobile-menu" class="md:hidden hidden bg-[var(--bg-app)]/95 backdrop-blur-sm border-t border-[var(--border)]">
     <div class="px-2 pt-2 pb-3 space-y-1">
-      <a href="#features" class="text-gray-300 hover:text-white block px-3 py-2 text-base font-medium">Features</a>
-      <a href="#about" class="text-gray-300 hover:text-white block px-3 py-2 text-base font-medium">About</a>
-      <a href="#contact" class="text-gray-300 hover:text-white block px-3 py-2 text-base font-medium">Contact</a>
+      <a href="/features" class="text-gray-300 hover:text-white block px-3 py-2 text-base font-medium">Features</a>
+      <a href="/about" class="text-gray-300 hover:text-white block px-3 py-2 text-base font-medium">About</a>
+      <a href="/contact" class="text-gray-300 hover:text-white block px-3 py-2 text-base font-medium">Contact</a>
+      <a href="https://apps.apple.com/app/apple-store/id6476065390?pt=120183609&ct=website&mt=8&platform=iphone" target="_blank" rel="noopener" class="block px-3 py-2" aria-label="Download BeanVault on the App Store">
+        <img src="/app-store-badge.webp" alt="App Store" class="h-8 w-auto" />
+      </a>
     </div>
   </div>
 </nav>
@@ -59,4 +64,3 @@ const { brand = 'Coffee Tracker' } = Astro.props as Props;
 </script>
 
 <div class="h-16"></div>
-

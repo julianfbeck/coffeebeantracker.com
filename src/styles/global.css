@@ -1,6 +1,17 @@
 @import "tailwindcss";
 
+/* Theme variables (Coffee Tracker) */
+:root {
+  --bg-app: #0b1f17;     /* deep coffee green */
+  --bg-panel: #10251d;   /* card background */
+  --border: #1b3a32;     /* subtle green border */
+  --primary: #1f9e8d;    /* teal accent */
+  --primary-2: #157e70;  /* darker teal hover */
+  --accent: #22c55e;     /* lime accent for chips */
+}
+
 /* Basic global tweaks similar to Eyevo site */
-html { scroll-behavior: smooth; }
-body { @apply bg-black text-white antialiased; }
-img { content-visibility: auto; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body { @apply text-white antialiased; overflow-x: hidden; background: var(--bg-app); }
+*, *::before, *::after { box-sizing: border-box; }
+img { content-visibility: auto; max-width: 100%; height: auto; }

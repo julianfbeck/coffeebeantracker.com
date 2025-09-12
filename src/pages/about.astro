@@ -1,0 +1,45 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+
+const title = "About - BeanVault";
+const description = "Our mission is to help you brew better coffee by keeping your bean history, recipes and notes in one place.";
+---
+
+<Layout {title} {description}>
+  <Navbar brand="BeanVault" />
+  <main class="py-14">
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Page header -->
+      <div class="text-center mb-12">
+        <div class="inline-flex items-center px-4 py-1.5 rounded-full bg-[var(--bg-panel)] border border-[var(--border)] text-sm text-[var(--primary)]">About BeanVault</div>
+        <h1 class="text-4xl md:text-5xl font-bold text-white mt-5 mb-4 tracking-tight">Brew better coffee, consistently</h1>
+        <p class="text-lg text-gray-300 max-w-3xl mx-auto">BeanVault helps you catalog beans, scan bags with AI and analyze your coffee journey - fast, private and delightful.</p>
+      </div>
+
+      <!-- Content cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="rounded-3xl border border-[var(--border)] bg-[var(--bg-panel)] p-7">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[var(--primary)] to-[var(--primary-2)] mb-4"></div>
+          <h2 class="text-2xl font-semibold mb-3">Our Principles</h2>
+          <ul class="text-gray-300 space-y-2">
+            <li class="flex gap-2"><span>•</span><span>Simple and fast - focus on making coffee, not managing apps.</span></li>
+            <li class="flex gap-2"><span>•</span><span>Structured data - origins, roast dates, grind, ratios and notes.</span></li>
+            <li class="flex gap-2"><span>•</span><span>Portable by design - export your data anytime.</span></li>
+          </ul>
+        </div>
+        <div class="rounded-3xl border border-[var(--border)] bg-[var(--bg-panel)] p-7">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 mb-4"></div>
+          <h2 class="text-2xl font-semibold mb-3">Why we built it</h2>
+          <p class="text-gray-300 leading-relaxed">We wanted a clean, fast place to log coffees and recipes without clutter. BeanVault puts your data first so you can focus on flavor.</p>
+        </div>
+      </div>
+
+      <div class="text-center mt-10">
+        <a href="/features" class="inline-block bg-[var(--primary)] hover:bg-[var(--primary-2)] text-white font-semibold px-6 py-3 rounded-lg">Explore Features</a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

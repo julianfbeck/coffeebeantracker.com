@@ -1,0 +1,147 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+
+const title = "Features - BeanVault";
+const description = "Comprehensive bean cataloging, AI scanning, analytics, and more - built for coffee enthusiasts and pros.";
+---
+
+<Layout {title} {description}>
+  <Navbar brand="BeanVault" />
+  <main class="py-12">
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <div class="inline-flex items-center px-4 py-2 rounded-full bg-[var(--bg-panel)] border border-[var(--border)] text-sm text-[var(--primary)] mb-4">App Overview</div>
+        <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">BeanVault - Coffee Tracking, Reimagined</h1>
+        <p class="text-lg text-gray-300 max-w-3xl mx-auto">A comprehensive iOS app built with SwiftUI and SwiftData to help you catalog, rate and analyze your coffee journey with AI‑powered features.</p>
+      </div>
+
+      <!-- Core Features -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10">
+        <article class="rounded-2xl border border-[var(--border)] bg-[var(--bg-panel)] p-6">
+          <h2 class="text-2xl font-semibold mb-3">Bean Management</h2>
+          <ul class="list-disc list-inside text-gray-300 space-y-2">
+            <li>Complete catalog with name, origin, variety, processing method</li>
+            <li>Roast level & roast date, altitude, taste notes, personal ratings</li>
+            <li>Package size, price tracking, grind preferences</li>
+            <li>High‑quality photos with external storage, full CRUD editing</li>
+            <li>Smart migration across app versions</li>
+          </ul>
+        </article>
+        <article class="rounded-2xl border border-[var(--border)] bg-[var(--bg-panel)] p-6">
+          <h2 class="text-2xl font-semibold mb-3">AI‑Powered Bean Recognition</h2>
+          <ul class="list-disc list-inside text-gray-300 space-y-2">
+            <li>Camera integration for instant coffee bag analysis</li>
+            <li>Cloudflare Worker + OpenAI extracts bean, roastery, origin, processing</li>
+            <li>Captures roast date, package size, price, taste notes, expert analysis</li>
+            <li>Scan history with images, toggle scan/history, create beans from scans</li>
+          </ul>
+        </article>
+        <article class="rounded-2xl border border-[var(--border)] bg-[var(--bg-panel)] p-6">
+          <h2 class="text-2xl font-semibold mb-3">Roaster Management</h2>
+          <ul class="list-disc list-inside text-gray-300 space-y-2">
+            <li>Roaster directory with contact, location and specialty notes</li>
+            <li>QR/Barcode scanning for fast identification</li>
+            <li>Link beans to their roasters</li>
+          </ul>
+        </article>
+        <article class="rounded-2xl border border-[var(--border)] bg-[var(--bg-panel)] p-6">
+          <h2 class="text-2xl font-semibold mb-3">Analytics & Insights</h2>
+          <ul class="list-disc list-inside text-gray-300 space-y-2">
+            <li>Consumption analytics and rating trends</li>
+            <li>Preference insights by origin, roast level, processing</li>
+            <li>Statistics dashboard with a comprehensive overview</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Pro -->
+      <article class="rounded-2xl border border-[var(--border)] bg-[var(--bg-panel)] p-6 mb-10">
+        <h2 class="text-2xl font-semibold mb-3">BeanVault Pro</h2>
+        <ul class="list-disc list-inside text-gray-300 space-y-2">
+          <li>Unlimited AI bean scanning</li>
+          <li>Advanced analytics and detailed trends</li>
+          <li>Cloud sync, export features and priority support</li>
+        </ul>
+      </article>
+
+      <!-- Architecture -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+        <article class="rounded-2xl border border-[var(--border)] bg-[var(--bg-panel)] p-6">
+          <h2 class="text-2xl font-semibold mb-3">Technical Architecture</h2>
+          <h3 class="text-lg font-medium mb-2 text-gray-200">Frontend</h3>
+          <ul class="list-disc list-inside text-gray-300 space-y-1 mb-4">
+            <li>SwiftUI, SwiftData with external storage</li>
+            <li>Widgets, App Intents, TipKit</li>
+          </ul>
+          <h3 class="text-lg font-medium mb-2 text-gray-200">Backend & Services</h3>
+          <ul class="list-disc list-inside text-gray-300 space-y-1">
+            <li>Cloudflare Workers (TypeScript) + OpenAI</li>
+            <li>RevenueCat subscriptions</li>
+            <li>LogSnag (dev insights), Plausible (privacy analytics)</li>
+          </ul>
+        </article>
+        <article class="rounded-2xl border border-[var(--border)] bg-[var(--bg-panel)] p-6">
+          <h2 class="text-2xl font-semibold mb-3">User Experience</h2>
+          <ul class="list-disc list-inside text-gray-300 space-y-2">
+            <li>Tab‑based navigation, deep linking</li>
+            <li>Search and filtering by roast, origin, ratings</li>
+            <li>Custom coffee‑themed design, dark/light modes</li>
+            <li>Haptic feedback and visual rating system</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Data & Privacy -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+        <article class="rounded-2xl border border-[var(--border)] bg-[var(--bg-panel)] p-6">
+          <h2 class="text-2xl font-semibold mb-3">Data Management</h2>
+          <ul class="list-disc list-inside text-gray-300 space-y-2">
+            <li>SwiftData models with external image storage</li>
+            <li>Local JSON scan history with images</li>
+            <li>Automatic migrations for seamless updates</li>
+          </ul>
+        </article>
+        <article class="rounded-2xl border border-[var(--border)] bg-[var(--bg-panel)] p-6">
+          <h2 class="text-2xl font-semibold mb-3">Privacy & Security</h2>
+          <ul class="list-disc list-inside text-gray-300 space-y-2">
+            <li>Local‑first - personal data stays on device</li>
+            <li>Encrypted API communication, signed requests</li>
+            <li>No data retention; anonymous device tracking</li>
+            <li>User control over export and deletion</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Audience & Updates -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+        <article class="rounded-2xl border border-[var(--border)] bg-[var(--bg-panel)] p-6">
+          <h2 class="text-2xl font-semibold mb-3">Who it’s for</h2>
+          <ul class="list-disc list-inside text-gray-300 space-y-2">
+            <li>Coffee enthusiasts tracking collections and preferences</li>
+            <li>Baristas managing inventory and freshness</li>
+            <li>Cafe owners analyzing costs and customer tastes</li>
+          </ul>
+        </article>
+        <article class="rounded-2xl border border-[var(--border)] bg-[var(--bg-panel)] p-6">
+          <h2 class="text-2xl font-semibold mb-3">Recent Updates</h2>
+          <ul class="list-disc list-inside text-gray-300 space-y-2">
+            <li>Improved package size input with suggestions</li>
+            <li>Stronger database migration system</li>
+            <li>App Store review integration & performance gains</li>
+            <li>AI Scan History: full history, status tracking, create beans</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- CTA -->
+      <div class="text-center mt-12">
+        <a href="https://apps.apple.com/app/apple-store/id6476065390?pt=120183609&ct=website&mt=8&platform=iphone" target="_blank" rel="noopener" class="inline-block" aria-label="Download BeanVault on the App Store">
+          <img src="/app-store-badge.webp" alt="App Store" class="h-9 w-auto inline-block" />
+        </a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

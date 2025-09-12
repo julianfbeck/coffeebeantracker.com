@@ -1,0 +1,26 @@
+---
+interface Shot { src: string; alt: string }
+const shots: Shot[] = [
+  { src: '/media/Artboard1.jpg', alt: 'Track your Coffee Beans - scanner and rating' },
+  { src: '/media/Artboard2.jpg', alt: 'BeanVault list - track every coffee you try' },
+  { src: '/media/Artboard3.jpg', alt: 'Scan your coffee with the camera' },
+  { src: '/media/Artboard4.jpg', alt: 'Insights and analytics views' },
+  { src: '/media/Artboard5.jpg', alt: 'Bean details with tasting notes and ratings' },
+  { src: '/media/Artboard6.jpg', alt: 'Widgets and quick access' },
+  { src: '/media/Artboard7.jpg', alt: 'More preview of app UI' },
+];
+---
+
+<section class="py-12" aria-labelledby="gallery-heading">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 id="gallery-heading" class="text-3xl font-bold text-white mb-6">App Showcase</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {shots.map((s) => (
+        <figure class="rounded-2xl border border-[var(--border)] bg-[var(--bg-panel)] p-2">
+          <img src={s.src} alt={s.alt} class="w-full h-auto rounded-xl object-contain" loading="lazy" />
+          <figcaption class="sr-only">{s.alt}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

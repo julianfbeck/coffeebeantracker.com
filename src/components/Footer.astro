@@ -1,0 +1,24 @@
+---
+export interface Props { brand?: string }
+const { brand = 'BeanVault' } = Astro.props as Props;
+---
+
+<footer id="about" class="bg-[var(--bg-app)] border-t border-[var(--border)]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="flex flex-col md:flex-row justify-between items-center">
+      <div class="text-center md:text-left mb-8 md:mb-0">
+        <div class="flex items-center justify-center md:justify-start space-x-3 mb-4">
+          <img src="/apple-touch-icon.png" alt={`${brand} icon`} class="w-10 h-10 rounded-lg" />
+          <span class="text-2xl font-bold text-white">{brand}</span>
+        </div>
+        <p class="text-gray-400 max-w-md leading-relaxed">Track beans, brews and tasting notes. Brew better coffee every day.</p>
+      </div>
+      <div class="text-center">
+        <a href="/contact" class="inline-block bg-[var(--primary)] text-white px-5 py-3 rounded-lg font-semibold hover:bg-[var(--primary-2)]">Contact</a>
+      </div>
+    </div>
+    <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+      <p class="text-gray-500 text-sm">© {new Date().getFullYear()} {brand}. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

@@ -1,32 +1,45 @@
 ---
 const features = [
-  { title: 'Bean Library', desc: 'Save origins, roast dates and flavor notes.', color: 'from-amber-400 to-orange-500' },
-  { title: 'Brew Recipes', desc: 'Dial in V60, AeroPress, Espresso and more.', color: 'from-rose-400 to-red-500' },
-  { title: 'Tasting Notes', desc: 'Track sweetness, acidity and body over time.', color: 'from-emerald-400 to-teal-500' },
-  { title: 'Sync & Export', desc: 'Export your data and keep it portable.', color: 'from-indigo-400 to-blue-500' },
+  { title: 'Bean Library', emoji: '🫘', desc: 'Save origins, roast dates and flavor notes.' },
+  { title: 'AI Automatic Import', emoji: '🤖', desc: 'Import bean details automatically from a bag photo using AI.' },
+  { title: 'Tasting Notes', emoji: '📝', desc: 'Track sweetness, acidity and body over time.' },
+  { title: 'Widgets & Sharing', emoji: '📱', desc: 'Home screen widgets and shareable bean cards.' },
 ];
+
+const getIcon = (name: string) => {
+  const cls = 'w-7 h-7 text-white';
+  const icons: Record<string, string> = {
+    bean: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 3.5c-3 1-6.5 5.4-5.4 9.7.6 2.2 2.2 3.3 4.3 3.3 3-1 6.5-5.4 5.4-9.7-.6-2.2-2.2-3.3-4.3-3.3z"/><path d="M13 7c-2.2 1.3-4.4 3.8-4.1 6.7"/></svg>`,
+    brew: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h9l2 4v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8z"/><path d="M16 10h3a2 2 0 0 1 0 4h-3"/></svg>`,
+    notes: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h8l4 4v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M15 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>`,
+    sync: `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a6 6 0 0 1 11-3"/><path d="M20 12a6 6 0 0 1-11 3"/><path d="M13 5l2 4 4-2"/><path d="M11 19l-2-4-4 2"/></svg>`,
+  };
+  return icons[name] || icons.bean;
+};
 ---
 
-<section id="features" class="relative py-16 bg-black" role="region" aria-labelledby="features-heading">
+<section id="features" class="relative py-16" role="region" aria-labelledby="features-heading">
   <div class="absolute inset-0 opacity-5">
     <div class="absolute inset-0" style="background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.3) 1px, transparent 0); background-size: 20px 20px;"></div>
   </div>
 
   <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center mb-12">
-      <h2 id="features-heading" class="text-4xl font-bold text-white mb-4">Everything you need to track coffee</h2>
-      <p class="text-lg text-gray-400">A clean, fast app to manage beans and perfect your brews.</p>
+      <h2 id="features-heading" class="text-4xl md:text-5xl font-bold text-white mb-4">Everything you need to track coffee</h2>
+      <p class="text-lg text-gray-300">A clean, fast app to manage beans and perfect your brews.</p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
       {features.map((f) => (
-        <div class="group relative bg-gray-800/50 backdrop-blur-sm border border-gray-700 rounded-2xl p-6 hover:bg-gray-800/70 hover:border-gray-600 transition-all duration-300">
-          <div class={`w-14 h-14 bg-gradient-to-br ${f.color} rounded-xl mb-4`} />
-          <h3 class="text-xl font-semibold mb-2">{f.title}</h3>
-          <p class="text-gray-400">{f.desc}</p>
+        <div class="group relative bg-[var(--bg-panel)] border border-[var(--border)] rounded-3xl p-7 hover:border-gray-600 transition-all duration-300 shadow-sm">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[var(--primary)] to-[var(--primary-2)] flex items-center justify-center mb-5 text-2xl">
+            <span aria-hidden="true">{f.emoji}</span>
+            <span class="sr-only">{f.title} icon</span>
+          </div>
+          <h3 class="text-2xl font-semibold mb-2 tracking-tight text-white">{f.title}</h3>
+          <p class="text-gray-300 text-lg leading-relaxed">{f.desc}</p>
         </div>
       ))}
     </div>
   </div>
 </section>
-
