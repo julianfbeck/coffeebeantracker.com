@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+/* Basic global tweaks similar to Eyevo site */
+html { scroll-behavior: smooth; }
+body { @apply bg-black text-white antialiased; }
+img { content-visibility: auto; }

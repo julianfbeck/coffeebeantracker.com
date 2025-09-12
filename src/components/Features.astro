@@ -1,0 +1,32 @@
+---
+const features = [
+  { title: 'Bean Library', desc: 'Save origins, roast dates and flavor notes.', color: 'from-amber-400 to-orange-500' },
+  { title: 'Brew Recipes', desc: 'Dial in V60, AeroPress, Espresso and more.', color: 'from-rose-400 to-red-500' },
+  { title: 'Tasting Notes', desc: 'Track sweetness, acidity and body over time.', color: 'from-emerald-400 to-teal-500' },
+  { title: 'Sync & Export', desc: 'Export your data and keep it portable.', color: 'from-indigo-400 to-blue-500' },
+];
+---
+
+<section id="features" class="relative py-16 bg-black" role="region" aria-labelledby="features-heading">
+  <div class="absolute inset-0 opacity-5">
+    <div class="absolute inset-0" style="background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.3) 1px, transparent 0); background-size: 20px 20px;"></div>
+  </div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <h2 id="features-heading" class="text-4xl font-bold text-white mb-4">Everything you need to track coffee</h2>
+      <p class="text-lg text-gray-400">A clean, fast app to manage beans and perfect your brews.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {features.map((f) => (
+        <div class="group relative bg-gray-800/50 backdrop-blur-sm border border-gray-700 rounded-2xl p-6 hover:bg-gray-800/70 hover:border-gray-600 transition-all duration-300">
+          <div class={`w-14 h-14 bg-gradient-to-br ${f.color} rounded-xl mb-4`} />
+          <h3 class="text-xl font-semibold mb-2">{f.title}</h3>
+          <p class="text-gray-400">{f.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
