@@ -14,4 +14,5 @@
 html { scroll-behavior: smooth; overflow-x: hidden; }
 body { @apply text-white antialiased; overflow-x: hidden; background: var(--bg-app); }
 *, *::before, *::after { box-sizing: border-box; }
-img { content-visibility: auto; max-width: 100%; height: auto; }
+/* Do not force height on all images so Tailwind size utilities work */
+img { content-visibility: auto; max-width: 100%; }

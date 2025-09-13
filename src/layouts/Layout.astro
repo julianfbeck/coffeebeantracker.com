@@ -45,13 +45,17 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://coffeetr
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={new URL(image, Astro.site || 'https://coffeetrackerwebsite.com')} />
+    
+    <Font cssVariable='--font-roboto' preload />
+    <style>
+      body { font-family: var(--font-roboto), system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; }
+    </style>
+
+    <script defer data-domain="coffeebeantracker.com" src="https://plausible.home.juli.sh/js/script.file-downloads.hash.outbound-links.pageview-props.revenue.tagged-events.js"></script>
+    <script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
   </head>
   <body class="overflow-x-hidden">
     <slot />
   </body>
   
 </html>
-    <Font cssVariable='--font-roboto' preload />
-    <style>
-      body { font-family: var(--font-roboto), system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; }
-    </style>
