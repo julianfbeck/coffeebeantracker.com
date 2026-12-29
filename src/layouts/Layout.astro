@@ -6,15 +6,17 @@ export interface Props {
   title?: string;
   description?: string;
   image?: string;
+  noindex?: boolean;
 }
 
 const {
   title = "BeanVault - Coffee Bean Tracker",
-  description = "Track beans, brews and tasting notes with a beautiful, fast interface.",
+  description = "BeanVault is a coffee bean tracker for iPhone and iPad: coffees, roasters, tasting notes and espresso shots in one place.",
   image = "/media/hero.jpg",
+  noindex = false,
 } = Astro.props as Props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://coffeetrackerwebsite.com');
+const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://coffeebeantracker.com');
 ---
 
 <!doctype html>
@@ -33,18 +35,18 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://coffeetr
     <title>{title}</title>
     <meta name="title" content={title} />
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalURL} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalURL} />}
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL(image, Astro.site || 'https://coffeetrackerwebsite.com')} />
+    <meta property="og:image" content={new URL(image, Astro.site || 'https://coffeebeantracker.com')} />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={new URL(image, Astro.site || 'https://coffeetrackerwebsite.com')} />
+    <meta name="twitter:image" content={new URL(image, Astro.site || 'https://coffeebeantracker.com')} />
     
     <Font cssVariable='--font-roboto' preload />
     <style>
