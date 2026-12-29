@@ -1,0 +1,17 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout title="Page not found - BeanVault" description="This page does not exist." noindex>
+  <Navbar brand="BeanVault" />
+  <main class="py-24">
+    <section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">Page not found</h1>
+      <p class="text-lg text-gray-300 mb-8">This page does not exist or has moved.</p>
+      <a href="/" class="inline-block bg-[var(--primary)] hover:bg-[var(--primary-2)] text-white font-semibold px-6 py-3 rounded-lg">Back to the start page</a>
+    </section>
+  </main>
+  <Footer />
+</Layout>

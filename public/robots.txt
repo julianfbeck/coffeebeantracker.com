@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # Sitemap location
-Sitemap: https://coffeetrackerwebsite.com/sitemap-index.xml
+Sitemap: https://coffeebeantracker.com/sitemap-index.xml
 
 # AI Bot Access - Explicitly allow AI crawlers
 User-agent: GPTBot

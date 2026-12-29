@@ -9,6 +9,9 @@ import cloudflare from '@astrojs/cloudflare';
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://coffeebeantracker.com',
+  trailingSlash: 'always',
+
   vite: {
     plugins: [tailwindcss()]
   },
@@ -23,6 +26,6 @@ export default defineConfig({
     ]
   },
 
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/404') })],
   adapter: cloudflare()
 });
